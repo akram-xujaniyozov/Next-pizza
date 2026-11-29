@@ -13160,14 +13160,14 @@ export namespace Prisma {
   export type VerificationCodeWhereUniqueInput = Prisma.AtLeast<{
     id?: number
     userId?: number
-    code?: string
     userId_code?: VerificationCodeUserIdCodeCompoundUniqueInput
     AND?: VerificationCodeWhereInput | VerificationCodeWhereInput[]
     OR?: VerificationCodeWhereInput[]
     NOT?: VerificationCodeWhereInput | VerificationCodeWhereInput[]
+    code?: StringFilter<"VerificationCode"> | string
     createdAt?: DateTimeFilter<"VerificationCode"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
-  }, "id" | "userId" | "code" | "userId_code">
+  }, "id" | "userId" | "userId_code">
 
   export type VerificationCodeOrderByWithAggregationInput = {
     id?: SortOrder

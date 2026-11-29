@@ -155,7 +155,7 @@ export async function registerUser(body: Prisma.UserCreateInput) {
       },
     })
 
-    if (user) {
+    if (user && Object.keys(user).length) {
       if (!user.verified) {
         throw new Error('Почта не подтверждена')
       }

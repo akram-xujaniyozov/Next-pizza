@@ -11,11 +11,13 @@ import {
   CheckoutPersonalForm,
 } from '@/shared/components/shared/checkout'
 
+import { useSession } from 'next-auth/react'
 import { useCart } from '@/shared/hooks'
 
 export default function Checkout() {
   const [submitting, setSubmitting] = React.useState(false)
   const { totalAmount, updateItemQuantity, items, removeCartItem, loading } = useCart()
+  const { data: session } = useSession()
 
   const form = useForm<CheckoutFormValues>({
     resolver: zodResolver(checkoutFormSchema),

@@ -11,7 +11,7 @@ CREATE TABLE "User" (
     "email" TEXT NOT NULL,
     "password" TEXT NOT NULL,
     "role" "UserRole" NOT NULL DEFAULT 'USER',
-    "verified" TIMESTAMP(3) NOT NULL,
+    "verified" TIMESTAMP(3),
     "provider" TEXT,
     "providerId" TEXT,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -82,7 +82,7 @@ CREATE TABLE "CartItem" (
     "id" SERIAL NOT NULL,
     "productItemId" INTEGER NOT NULL,
     "cartId" INTEGER NOT NULL,
-    "quantity" INTEGER NOT NULL,
+    "quantity" INTEGER NOT NULL DEFAULT 1,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
@@ -94,7 +94,7 @@ CREATE TABLE "Order" (
     "id" SERIAL NOT NULL,
     "userId" INTEGER,
     "token" TEXT NOT NULL,
-    "totalAmount" TEXT NOT NULL,
+    "totalAmount" INTEGER NOT NULL,
     "status" "OrderStatus" NOT NULL,
     "paymentId" TEXT,
     "items" JSONB NOT NULL,
@@ -149,9 +149,6 @@ CREATE UNIQUE INDEX "Cart_token_key" ON "Cart"("token");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "VerificationCode_userId_key" ON "VerificationCode"("userId");
-
--- CreateIndex
-CREATE UNIQUE INDEX "VerificationCode_code_key" ON "VerificationCode"("code");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "VerificationCode_userId_code_key" ON "VerificationCode"("userId", "code");
