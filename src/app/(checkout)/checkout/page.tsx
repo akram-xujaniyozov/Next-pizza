@@ -13,6 +13,7 @@ import {
 
 import { useSession } from 'next-auth/react'
 import { useCart } from '@/shared/hooks'
+import { Api } from '@/shared/services/api-client'
 
 export default function Checkout() {
   const [submitting, setSubmitting] = React.useState(false)
@@ -30,6 +31,21 @@ export default function Checkout() {
       comment: '',
     },
   })
+
+  React.useEffect(() => {
+    async function fetchUserInfo() {
+      const data = await Api.auth.getMe()
+      const [firstName, lastName] = data.fullName.split(' ')
+
+      form.setValue('firstName', firstName)
+      form.setValue('lastName', lastName)
+      form.setValue('email', data.email)
+    }
+
+    if (session) {
+      fetchUserInfo()
+    }
+  }, [session])
 
   const onClickCountButton = (id: number, quantity: number, type: 'plus' | 'minus') => {
     const newQuantity = type === 'plus' ? quantity + 1 : quantity - 1
