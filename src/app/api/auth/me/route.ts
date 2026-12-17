@@ -5,9 +5,9 @@ import { NextResponse } from 'next/server'
 
 export const dynamic = 'force-dynamic'
 
-export async function GET() {
+export async function GET(req: any, res: any) {
   try {
-    const session = await getServerSession(authOptions)
+    const session = await getServerSession(req, res, authOptions)
 
     if (!session?.user) {
       return NextResponse.json({ message: 'Вы не авторизованы' }, { status: 401 })
