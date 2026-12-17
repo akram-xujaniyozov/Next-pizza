@@ -208,6 +208,19 @@ exports.Prisma.VerificationCodeScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.StoryScalarFieldEnum = {
+  id: 'id',
+  previewImageUrl: 'previewImageUrl',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.StoryItemScalarFieldEnum = {
+  id: 'id',
+  storyId: 'storyId',
+  sourceUrl: 'sourceUrl',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -252,7 +265,9 @@ exports.Prisma.ModelName = {
   Cart: 'Cart',
   CartItem: 'CartItem',
   Order: 'Order',
-  VerificationCode: 'VerificationCode'
+  VerificationCode: 'VerificationCode',
+  Story: 'Story',
+  StoryItem: 'StoryItem'
 };
 
 /**

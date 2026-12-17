@@ -1,4 +1,11 @@
-import { Container, Title, TopBar, Filters, ProductsGroupList } from '@/shared/components/shared'
+import {
+  Container,
+  Title,
+  TopBar,
+  Filters,
+  ProductsGroupList,
+  Stories,
+} from '@/shared/components/shared'
 import { Suspense } from 'react'
 import { findPizzas, type GetSearchParams } from '@/shared/lib/find-pizzas'
 
@@ -10,6 +17,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Get
       <Container className="mt-8">
         <Title text="Все пиццы" size="lg" className="font-extrabold" />
       </Container>
+      <Stories />
       <TopBar categories={categories.filter((cat) => cat.products.length > 0)} />
       <Container className="mt-10 pb-14">
         <div className="flex gap-[80px]">

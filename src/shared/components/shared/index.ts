@@ -24,10 +24,11 @@ export { RequiredSymbol } from './required-symbol'
 export { AddressInput } from './address-input'
 export { InfoBlock } from './info-block'
 export * from './modals'
-export * from './email-templates';
-export * from './checkout';
-export * from './form';
-export * from './modals';
+export * from './email-templates'
+export * from './checkout'
+export * from './form'
+export * from './modals'
+export { Stories } from './stories' // use client
 export { GroupVariants } from './group-variants' // use client
 export { ProductForm } from './product-form' // use client
 export { Filters } from './filters' // use client
