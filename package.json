@@ -34,7 +34,7 @@
     "clsx": "^2.1.1",
     "dotenv": "^17.4.2",
     "lucide-react": "^0.555.0",
-    "next": "16.0.5",
+    "next": "^16.0.7",
     "next-auth": "^4.24.15",
     "nextjs-toploader": "^3.9.17",
     "pg": "^8.20.0",
