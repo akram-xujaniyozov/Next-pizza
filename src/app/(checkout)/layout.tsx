@@ -10,7 +10,7 @@ export default function CheckoutLayout({ children }: { children: React.ReactNode
   return (
     <main className="min-h-screen bg-[#f4f1ee]">
       <Container>
-        <Header hasSearch={false} hasCartButton={false} className="border-b-gray-200" />
+        <Header hasSearch={false} className="border-b-gray-200" />
         {children}
       </Container>
     </main>

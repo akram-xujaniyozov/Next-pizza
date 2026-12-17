@@ -1,4 +1,4 @@
-import { PaymentData } from '@/@types'
+import { PaymentData } from '@/@types/yookassa'
 import axios from 'axios'
 
 interface Props {
